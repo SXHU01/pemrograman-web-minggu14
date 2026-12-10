@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perbandingan DOM Modern vs jQuery Legacy</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+  <main class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h1 class="h3 mb-0">DOM Modern vs jQuery Legacy</h1>
+      <a class="btn btn-sm btn-outline-primary" href="index.html">Kembali ke halaman modern</a>
+    </div>
+
+    <p class="legacy-note">
+      Halaman ini menggunakan gaya penulisan lama (<code>$</code>, <code>.on()</code>, <code>$.getJSON()</code>)
+      dengan jQuery 3.7.1 agar perbedaannya dapat dibandingkan langsung dengan <a href="index.html">halaman integrasi modern</a>.
+    </p>
+
+    <div class="d-flex flex-wrap gap-2 my-3">
+      <button type="button" id="btn-muat-legacy" class="btn btn-secondary">Muat dengan jQuery</button>
+      <button type="button" id="btn-klasik" class="btn btn-outline-secondary">Tandai kartu (klasik)</button>
+    </div>
+
+    <p id="status-legacy" class="status alert alert-info" role="status" aria-live="polite">Menunggu data...</p>
+    <div id="grid-legacy" class="row g-3"></div>
+
+    <h2 class="h5 mt-4">Tabel Perbandingan Enam Operasi DOM Modern vs jQuery Legacy</h2>
+    <div class="table-responsive">
+      <table class="table table-sm table-bordered bg-white">
+        <thead class="table-dark">
+          <tr>
+            <th>Operasi</th>
+            <th>DOM Modern (ES6+)</th>
+            <th>jQuery Legacy (3.7.1)</th>
+            <th>Catatan Teknis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Seleksi elemen</td>
+            <td><code>document.querySelector("#id")</code></td>
+            <td><code>$("#id")</code></td>
+            <td>Browser modern sudah mendukung selector CSS bawaan tanpa pustaka tambahan.</td>
+          </tr>
+          <tr>
+            <td>Manipulasi kelas</td>
+            <td><code>el.classList.add("aktif")</code></td>
+            <td><code>$el.addClass("aktif")</code></td>
+            <td><code>classList</code> mendukung <code>add</code>, <code>remove</code>, dan <code>toggle</code> secara aman.</td>
+          </tr>
+          <tr>
+            <td>Penanganan event</td>
+            <td><code>el.addEventListener("click", fn)</code></td>
+            <td><code>$el.on("click", fn)</code></td>
+            <td>Dipasang sekali saat inisialisasi untuk mencegah duplikasi listener.</td>
+          </tr>
+          <tr>
+            <td>Pengambilan data JSON</td>
+            <td><code>await fetch(url)</code> + <code>res.json()</code></td>
+            <td><code>$.getJSON(url).done(fn)</code></td>
+            <td><code>fetch</code> wajib memeriksa <code>res.ok</code> karena HTTP 404 tidak melempar error.</td>
+          </tr>
+          <tr>
+            <td>Penulisan teks aman</td>
+            <td><code>el.textContent = teks</code></td>
+            <td><code>$el.text(teks)</code></td>
+            <td>Mencegah injeksi HTML/XSS dibandingkan <code>innerHTML</code>.</td>
+          </tr>
+          <tr>
+            <td>Pengosongan kontainer</td>
+            <td><code>el.replaceChildren()</code></td>
+            <td><code>$el.empty()</code></td>
+            <td><code>replaceChildren()</code> lebih bersih dan langsung memutus node anak.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+  <script src="js/jquery-legacy.js"></script>
+</body>
+</html>

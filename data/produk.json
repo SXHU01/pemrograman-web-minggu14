@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "nama": "Kopi Robusta 250 g",
+    "kategori": "minuman",
+    "harga": 35000
+  },
+  {
+    "id": 2,
+    "nama": "Roti Bakar Cokelat",
+    "kategori": "makanan",
+    "harga": 18000
+  },
+  {
+    "id": 3,
+    "nama": "Teh Melati 100 g",
+    "kategori": "minuman",
+    "harga": 22000
+  },
+  {
+    "id": 4,
+    "nama": "Sambal Bawang Botol",
+    "kategori": "makanan",
+    "harga": 27000
+  },
+  {
+    "id": 5,
+    "nama": "Batik Tulis Motif Pekalongan",
+    "kategori": "kerajinan",
+    "harga": 275000
+  },
+  {
+    "id": 6,
+    "nama": "Madu Hutan 500 ml",
+    "kategori": "kesehatan",
+    "harga": 95000
+  }
+]
